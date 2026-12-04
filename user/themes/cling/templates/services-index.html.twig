@@ -1,0 +1,76 @@
+{% extends 'partials/base.html.twig' %}
+{% block title %}Services — Cling Digital{% endblock %}
+{% block description %}AI-powered marketing services for Greater Vancouver businesses: brand & design, websites, ad creative, copywriting, email marketing, and reporting.{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url('theme://css/style-classic.css') }}">{% endblock %}
+{% block body %}
+
+<nav class="nav">
+  <div class="container nav-row">
+    <div class="brandmark"><a href="{{ base_url }}/"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-02-cropped.jpg') }}" alt="Cling Digital"></a></div>
+    <div class="nav-links">
+      <a href="{{ base_url }}/#pain">Sound Familiar?</a>
+      <a href="{{ base_url }}/#how">How It Works</a>
+      <a href="{{ base_url }}/#pricing">Pricing</a>
+    </div>
+    <a class="nav-cta" href="{{ base_url }}/#contact">Book a Real Conversation</a>
+  </div>
+</nav>
+
+<section style="padding-top:96px;">
+  <div class="container">
+    <div class="eyebrow">Services</div>
+    <h1 style="margin-top:10px;">Everything a Greater Vancouver business actually needs to grow.</h1>
+    <div class="services-grid" style="margin-top:44px;">
+      <a class="service-card reveal" href="{{ base_url }}/services/websites" style="display:block;">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-20.png') }}" alt=""></div>
+        <h4>Fast, Search-Ready Websites</h4>
+        <p>Lightweight, fast-loading sites built to be found — by Google, and by AI answer engines like ChatGPT and Gemini.</p>
+      </a>
+      <div class="service-card reveal">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-15.png') }}" alt=""></div>
+        <h4>Brand &amp; Design Systems</h4>
+        <p>Coming soon.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-13.png') }}" alt=""></div>
+        <h4>Ad Creative at Scale</h4>
+        <p>Coming soon.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-17.png') }}" alt=""></div>
+        <h4>Copywriting That Converts</h4>
+        <p>Coming soon.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-12.png') }}" alt=""></div>
+        <h4>Email &amp; Newsletter Marketing</h4>
+        <p>Coming soon.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-18.png') }}" alt=""></div>
+        <h4>Real Reporting, Real Numbers</h4>
+        <p>Coming soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">CLING DIGITAL</div>
+        <p class="footer-note">AI-powered marketing for Greater Vancouver businesses. One accountable local expert, a decade of experience, agency-grade delivery.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ base_url }}/">Home</a>
+        <a href="{{ base_url }}/services/websites">Websites</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

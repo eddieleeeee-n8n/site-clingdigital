@@ -1,0 +1,31 @@
+# Deploy-oriented ignores.
+#
+# This replaces Grav's stock .gitignore, which excludes `vendor/*` and
+# `user/plugins/*` on the assumption that GPM/Composer installs them on the server.
+# The shared host has neither guaranteed, so those directories MUST be tracked or a
+# clone deploys a site with no dependencies and no plugins — which renders blank.
+#
+# Everything here is either runtime state (regenerated on first request) or
+# dev-only tooling.
+
+# Runtime state — recreated by the deploy task, never carried in git
+/cache/
+/logs/
+/tmp/
+/backup/
+/assets/
+/images/
+
+# Per-install state: empty today, but never overwrite what the server writes
+/user/data/
+/user/accounts/
+
+# Composer / Sass caches
+.composer
+.sass-cache
+
+# Dev-only
+/tests/
+/.github/
+/.phan/
+/codeception.yml

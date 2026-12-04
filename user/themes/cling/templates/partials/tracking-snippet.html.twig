@@ -1,0 +1,18 @@
+{# Meta Pixel + Conversions API bridge.
+   Guarded on dataset_id, so an unconfigured site loads no third-party script
+   at all. This is included by partials/base.html.twig AND injected into the
+   standalone templates (the calculators, book-a-call, thank-you) which do not
+   extend base — see build/build-theme.mjs. #}
+{% if config.themes.cling.tracking.dataset_id %}
+<script src="{{ url('theme://assets/js/lead-tracking.js') }}"
+        data-lead-config="{{ {
+          datasetId: config.themes.cling.tracking.dataset_id,
+          endpoint: config.themes.cling.tracking.endpoint|default(''),
+          secret: config.themes.cling.tracking.ingest_secret|default('')
+        }|json_encode }}"></script>
+{% if config.themes.cling.tracking.enable_noscript %}
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id={{ config.themes.cling.tracking.dataset_id }}&ev=PageView&noscript=1"
+  alt=""></noscript>
+{% endif %}
+{% endif %}

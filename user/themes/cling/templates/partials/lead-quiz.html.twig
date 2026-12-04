@@ -1,0 +1,133 @@
+{# Cling Digital — homepage lead qualification quiz.
+   Four qualifying questions plus contact details, following the same VBOUT
+   pattern the growth calculators already use: one hidden POST to the embed
+   endpoint, so it needs no Grav plugin and no SMTP.
+
+   The form id and field ids live in assets/js/lead-quiz.js (VBOUT_CONFIG) so
+   the config sits next to the code that uses it.
+#}
+
+<section id="lead-quiz" class="lead-quiz">
+  <div class="container">
+    <div class="eyebrow">Two minutes &middot; Four questions</div>
+    <h2>See Whether This Is Even Worth Doing For You</h2>
+    <p class="lead-quiz-intro">
+      Four questions, no pitch. Tell me about the business and I will come back
+      with a straight answer &mdash; including if the numbers do not work.
+    </p>
+
+    <form class="lq-form" id="lqForm" data-quiz-form novalidate>
+      <div class="lq-progress"><span data-lq-progress></span></div>
+      <p class="lq-count" data-lq-count>Question 1 of 5</p>
+
+      {# ---------------------------------------------------- 1. service #}
+      <fieldset class="lq-step is-current" data-lq-step="1">
+        <legend class="lq-legend"><span class="lq-n">1</span>What kind of business is it?</legend>
+        <div class="lq-options">
+          {% for opt in [
+            'Home services (HVAC, plumbing, electrical, roofing, landscaping, cleaning)',
+            'Health &amp; wellness (dental, chiro, med spa, physio, fitness)',
+            'Professional services (real estate, legal, financial, insurance)',
+            'Something else'
+          ] %}
+            <label class="lq-option">
+              <input type="radio" name="service" value="{{ loop.index }}" required>
+              <span>{{ opt|raw }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <div class="lq-nav">
+          <button class="btn btn-primary btn-glow" type="button" data-lq-next>Next</button>
+        </div>
+      </fieldset>
+
+      {# ------------------------------------------------ 2. service area #}
+      <fieldset class="lq-step" data-lq-step="2">
+        <legend class="lq-legend"><span class="lq-n">2</span>Where do you carry out the work?</legend>
+        <p class="lq-hint">City, region or radius. This is what keeps ad spend inside your service area.</p>
+        <input class="lq-input" type="text" name="area" placeholder="e.g. Surrey and Delta, within 30 km" required>
+        <div class="lq-nav">
+          <button class="lq-back" type="button" data-lq-back>&larr; Back</button>
+          <button class="btn btn-primary btn-glow" type="button" data-lq-next>Next</button>
+        </div>
+      </fieldset>
+
+      {# ----------------------------------------------------- 3. timeline #}
+      <fieldset class="lq-step" data-lq-step="3">
+        <legend class="lq-legend"><span class="lq-n">3</span>How soon are you looking to start?</legend>
+        <p class="lq-hint">This one decides how fast you hear from me, so please answer honestly.</p>
+        <div class="lq-options">
+          <label class="lq-option"><input type="radio" name="timeline" value="asap" required><span>As soon as possible</span></label>
+          <label class="lq-option"><input type="radio" name="timeline" value="1-3-months" required><span>In the next 1&ndash;3 months</span></label>
+          <label class="lq-option"><input type="radio" name="timeline" value="researching" required><span>Just researching for now</span></label>
+        </div>
+        <div class="lq-nav">
+          <button class="lq-back" type="button" data-lq-back>&larr; Back</button>
+          <button class="btn btn-primary btn-glow" type="button" data-lq-next>Next</button>
+        </div>
+      </fieldset>
+
+      {# ------------------------------------------------------- 4. budget #}
+      <fieldset class="lq-step" data-lq-step="4">
+        <legend class="lq-legend"><span class="lq-n">4</span>What could you put behind ads each month?</legend>
+        <p class="lq-hint">Separate from management fees. Not a commitment &mdash; it only tells me whether the numbers can work.</p>
+        <div class="lq-options">
+          <label class="lq-option"><input type="radio" name="budget" value="under-500" required><span>Under $500 a month</span></label>
+          <label class="lq-option"><input type="radio" name="budget" value="500-1500" required><span>$500 &ndash; $1,500 a month</span></label>
+          <label class="lq-option"><input type="radio" name="budget" value="1500-4000" required><span>$1,500 &ndash; $4,000 a month</span></label>
+          <label class="lq-option"><input type="radio" name="budget" value="over-4000" required><span>More than $4,000 a month</span></label>
+          <label class="lq-option"><input type="radio" name="budget" value="unsure" required><span>Not sure yet</span></label>
+        </div>
+        <div class="lq-nav">
+          <button class="lq-back" type="button" data-lq-back>&larr; Back</button>
+          <button class="btn btn-primary btn-glow" type="button" data-lq-next>Last one</button>
+        </div>
+      </fieldset>
+
+      {# ------------------------------------------------------ 5. contact #}
+      <fieldset class="lq-step" data-lq-step="5">
+        <legend class="lq-legend"><span class="lq-n">5</span>Where should I send it?</legend>
+        <p class="lq-hint">You get a straight answer, not a pitch deck.</p>
+        <div class="lq-fields">
+          <label><span>First name</span><input type="text" name="first_name" autocomplete="given-name" required></label>
+          <label><span>Last name</span><input type="text" name="last_name" autocomplete="family-name" required></label>
+          <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          <label><span>Mobile</span><input type="tel" name="phone" autocomplete="tel" required></label>
+          <label class="lq-wide"><span>Business name</span><input type="text" name="business" autocomplete="organization"></label>
+        </div>
+
+        {# Referral capture. Marking this does NOT ask them to name anyone — it
+           flags them in VBOUT so a referral campaign can go to that segment. #}
+        <label class="lq-check">
+          <input type="checkbox" name="referrer" value="1">
+          <span>I know another business that could use this &mdash; happy to make an introduction.</span>
+        </label>
+
+        <label class="lq-check lq-consent">
+          <input type="checkbox" name="consent" value="1" required>
+          <span>I agree Cling Digital can contact me about this enquiry. If the timing is not right yet I am happy to get occasional follow-ups by email, and I can unsubscribe any time.</span>
+        </label>
+
+        <div class="lq-nav">
+          <button class="lq-back" type="button" data-lq-back>&larr; Back</button>
+          <button class="btn btn-primary btn-glow lq-submit" type="submit" data-lq-submit>Send It Over</button>
+        </div>
+        <p class="lq-fine">
+          No list you did not ask for &mdash; see the
+          <a href="{{ base_url }}/privacy-policy">privacy policy</a>.
+        </p>
+      </fieldset>
+    </form>
+
+    <div class="lq-done" data-lq-done hidden>
+      <h3>That is with me now.</h3>
+      <p>
+        I read every one of these myself. If your area, budget and timing line up,
+        you will hear from me with a time to talk. If they do not, you will get a
+        straight answer and what I would do instead.
+      </p>
+    </div>
+  </div>
+</section>
+
+<iframe name="vbtSubmitFrameQuiz" style="display:none;" title="form submission"></iframe>

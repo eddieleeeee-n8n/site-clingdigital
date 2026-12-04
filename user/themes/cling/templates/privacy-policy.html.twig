@@ -1,0 +1,125 @@
+{% extends 'partials/base.html.twig' %}
+{% block title %}Privacy Policy — Cling Digital{% endblock %}
+{% block description %}How Cling Digital collects, uses, stores and deletes the information you submit through this website, including advertising measurement.{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url('theme://css/style-classic.css') }}">{% endblock %}
+{% block body %}
+
+<nav class="nav">
+  <div class="container nav-row">
+    <div class="brandmark"><a href="{{ base_url }}/"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-02-cropped.jpg') }}" alt="Cling Digital"></a></div>
+    <div class="nav-links">
+      <a href="{{ base_url }}/#pain">Sound Familiar?</a>
+      <a href="{{ base_url }}/#how">How It Works</a>
+      <a href="{{ base_url }}/#pricing">Pricing</a>
+    </div>
+    <a class="nav-cta" href="{{ base_url }}/#lead-quiz">Book a Real Conversation</a>
+  </div>
+</nav>
+
+<section style="padding-top:96px;">
+  <div class="container" style="max-width:820px;">
+
+    <div class="eyebrow">Legal</div>
+    <h1 style="margin-top:10px;">Privacy Policy</h1>
+    <p style="margin-top:18px; color:var(--muted);">
+      This policy covers this website and the enquiry form on it. It is written to describe what
+      this site actually does, not a generic template.
+    </p>
+
+    <h2 style="margin-top:44px;">Who is responsible</h2>
+    <p>
+      Cling Digital Inc., British Columbia, Canada &mdash;
+      <a href="mailto:hello@clingdigital.ca">hello@clingdigital.ca</a>.
+      BC Registry ID BC1325434, Surrey, BC.
+    </p>
+
+    <h2 style="margin-top:36px;">What this site collects</h2>
+    <p><strong>If you only read the site, nothing.</strong> There is no account and no cookie wall.</p>
+    <p><strong>If you submit the enquiry form</strong>, it collects:</p>
+    <ul>
+      <li>Your first and last name</li>
+      <li>Your email address and mobile number</li>
+      <li>Your business name, if you provide it</li>
+      <li>Your answers about the kind of business, where you carry out work, how soon you are looking to start, and your approximate monthly advertising budget</li>
+      <li>Whether you indicated you would be willing to introduce another business</li>
+    </ul>
+
+    <h2 style="margin-top:36px;">Why</h2>
+    <p>
+      To reply to your enquiry, to judge whether our service is a sensible fit for your business,
+      and &mdash; where you have agreed to it &mdash; to send occasional follow-up emails if the timing is
+      not right yet. Your answers are not sold, rented, or shared with any third party for their own
+      marketing.
+    </p>
+
+    <h2 style="margin-top:36px;">Where it is stored</h2>
+    <p>
+      Enquiry details are held in our marketing platform (VBOUT) and in our own business records. If
+      you become a client, your details move into the tools used to run your account.
+    </p>
+
+    <h2 style="margin-top:36px;">Advertising measurement</h2>
+    <p>
+      This site uses the Meta Pixel and Meta&rsquo;s Conversions API to measure whether advertising
+      leads to enquiries. When you submit the form, a lead event is sent to Meta. That event can
+      include a hashed form of your email address and phone number, together with browser
+      identifiers set by Meta&rsquo;s own cookies, so Meta can match the enquiry to the ad that
+      produced it.
+    </p>
+    <p>
+      Hashing is one-way: it lets Meta check whether an identifier matches one it already holds,
+      without your email or number being sent in readable form. This measurement is what makes it
+      possible to tell which advertising produces real enquiries.
+    </p>
+
+    <h2 style="margin-top:36px;">Cookies</h2>
+    <p>
+      Meta&rsquo;s Pixel sets first-party cookies. No other tracking cookies are set by this site.
+      You can block these with any content blocker or by disabling cookies for this site; the site
+      and the enquiry form both still work.
+    </p>
+
+    <h2 style="margin-top:36px;">How long it is kept</h2>
+    <p>
+      Enquiry data is kept for <strong>24 months</strong> from your last contact, then deleted. If you
+      ask us to delete it sooner, we will.
+    </p>
+
+    <h2 style="margin-top:36px;">Your rights</h2>
+    <p>
+      You can ask to see the details we hold about you, ask for corrections, or ask for deletion.
+      Email <a href="mailto:hello@clingdigital.ca">hello@clingdigital.ca</a> and it will be actioned.
+      If you are in Canada this covers your rights under PIPEDA; if you are in the UK or EU, under
+      the UK GDPR and GDPR.
+    </p>
+
+    <h2 style="margin-top:36px;">Changes</h2>
+    <p>If this policy changes materially, the date below changes with it.</p>
+    <p style="color:var(--muted); margin-top:24px;"><strong>Last updated:</strong> [set the date when you publish]</p>
+
+    <p style="margin-top:44px;">
+      <a class="btn btn-primary btn-glow" href="{{ base_url }}/#lead-quiz">Back to the enquiry form</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">CLING DIGITAL</div>
+        <p class="footer-note">AI-powered marketing for Greater Vancouver businesses. One accountable local expert, a decade of experience, agency-grade delivery.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ base_url }}/">Home</a>
+        <a href="{{ base_url }}/services">Services</a>
+        <a href="{{ base_url }}/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

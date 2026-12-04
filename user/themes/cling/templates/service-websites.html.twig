@@ -1,0 +1,150 @@
+{% extends 'partials/base.html.twig' %}
+{% block title %}Fast, Search-Ready Websites for Greater Vancouver Businesses | Cling Digital{% endblock %}
+{% block description %}Lightweight, fast-loading websites built to be found by Google and AI answer engines — for Greater Vancouver businesses, delivered by one accountable local expert.{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url('theme://css/style-service-websites.css') }}">{% endblock %}
+{% block body %}
+
+
+<nav class="nav">
+  <div class="container nav-row">
+    <div class="brandmark"><a href="{{ base_url }}/"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-02-cropped.jpg') }}" alt="Cling Digital"></a></div>
+    <div class="nav-links">
+      <a href="{{ base_url }}/services">All Services</a>
+      <a href="#included">What's Included</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#contact">Book a Real Conversation</a>
+  </div>
+</nav>
+
+<header class="svc-hero">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Fast, Search-Ready Websites for Greater Vancouver Businesses</div>
+      <h1>Your Website Shouldn't Be the Reason You're Losing Customers</h1>
+      <h2 class="subhead">Lightweight, fast-loading builds made to be found — by Google, and by AI answer engines like ChatGPT and Gemini.</h2>
+      <p class="lead">Most small business websites are slow, dated, and invisible to the AI tools more customers are starting searches with. A fast, properly-structured site fixes both — built and shipped by one accountable person, not handed off to a production queue.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Get Your Free Growth Audit</a>
+        <a class="btn btn-ghost" href="#included">See What's Included</a>
+      </div>
+    </div>
+    <div class="illus-wrap">
+      <img src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-20.png') }}" alt="">
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="problem-card reveal">
+      <div class="stat">67%</div>
+      <p>of small businesses are dissatisfied with their current SEO/website provider — mainly over slow communication and low-quality work that never actually gets found.</p>
+      <p class="src">Source: HubSpot survey, Oct 2024 — see research/greater-vancouver-market-research.md</p>
+    </div>
+  </div>
+</section>
+
+<section id="included" style="background:var(--frost);">
+  <div class="container">
+    <div class="eyebrow">What's Included</div>
+    <h2 style="margin-top:10px;">Everything that actually determines whether your site gets found.</h2>
+    <div class="included-list">
+      <div class="included-item reveal"><div class="num">1</div><div><h4>Fast, mobile-first build</h4><p>Built lean from the start — no bloated page-builder plugins dragging load times down.</p></div></div>
+      <div class="included-item reveal"><div class="num">2</div><div><h4>Real on-page SEO</h4><p>Proper heading structure, metadata, and schema markup — the technical basics most small-business sites skip.</p></div></div>
+      <div class="included-item reveal"><div class="num">3</div><div><h4>AEO-ready content structure</h4><p>Clear, direct-answer content structure that AI answer engines can actually read and cite — not just keyword-stuffed pages built for 2015-era Google.</p></div></div>
+      <div class="included-item reveal"><div class="num">4</div><div><h4>Analytics &amp; tracking, done right</h4><p>Real conversion tracking wired in from day one, so you know what's actually working — not just traffic numbers with no connection to leads.</p></div></div>
+      <div class="included-item reveal"><div class="num">5</div><div><h4>You own it</h4><p>No lock-in to a proprietary page builder — your site, on infrastructure you actually control.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">How It Works</div>
+    <h2 style="margin-top:10px;">From audit to launch, without the agency runaround.</h2>
+    <div class="process-grid">
+      <div class="process-card reveal"><div class="step">Step 1</div><h4>Audit &amp; Strategy</h4><p>A real look at your current site (or lack of one), your competitors, and what's actually costing you customers.</p></div>
+      <div class="process-card reveal"><div class="step">Step 2</div><h4>Build &amp; Launch</h4><p>AI-accelerated build process means a real, working site in weeks — not the months a traditional agency production queue takes.</p></div>
+      <div class="process-card reveal"><div class="step">Step 3</div><h4>Monitor &amp; Improve</h4><p>Real reporting after launch — not a site that ships and gets forgotten the day it goes live.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--frost);">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow">Proof</div>
+    <h2 style="margin-top:10px;">Real website rebuilds, real results.</h2>
+    <div class="proof-card reveal">[Case study placeholder — link to /results once a client site is approved to be featured publicly here.]</div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing-band">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow">Built for the Real Middle</div>
+    <h2 style="margin-top:10px;">Not a bargain-bin gamble. Not an enterprise retainer.</h2>
+    <div class="pricing-card reveal">
+      <div class="eyebrow">Typical Engagement</div>
+      <div class="range">$1,500&ndash;$4,000<span>/month</span></div>
+      <p style="margin-top:10px; color:var(--ink-soft); font-size:0.9rem;">Website builds are typically bundled into a full engagement rather than priced as a standalone one-off — matched to what Greater Vancouver businesses in growth mode actually spend.</p>
+      <ul>
+        <li>One accountable point of contact, always</li>
+        <li>AI-accelerated delivery at agency-grade quality</li>
+        <li>Real reporting tied to leads and revenue</li>
+        <li>No long-term lock-in contracts</li>
+      </ul>
+      <div class="hero-actions" style="justify-content:center; margin-top:28px;">
+        <a class="btn btn-primary" href="#contact">Get Your Free Growth Audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow">Questions</div>
+    <h2 style="margin-top:10px;">Straight answers, no sales spin.</h2>
+    <div class="faq-list" style="text-align:left;">
+      <div class="faq-item reveal"><h4>How fast will my website actually load?</h4><p>Fast enough that it stops being a factor — built lean from the start instead of bolted together from heavy plugins, which is the single biggest reason most small-business sites load slowly.</p></div>
+      <div class="faq-item reveal"><h4>Will my site rank #1 on Google?</h4><p>No one can honestly guarantee a #1 ranking — anyone who promises that isn't being straight with you. What's realistic: proper technical SEO foundations, real content, and no longer being invisible for searches you should be showing up for.</p></div>
+      <div class="faq-item reveal"><h4>Can AI tools like ChatGPT actually recommend my business?</h4><p>They can, if your site is structured in a way those tools can actually read and pull a clear answer from — that's what "AEO-ready" means here, and it's built in from the start, not bolted on after.</p></div>
+      <div class="faq-item reveal"><h4>How long does a new website take to launch?</h4><p>Typically weeks, not months — AI-accelerated build workflows handle the repetitive parts of the build, so the human time goes into strategy and details instead of production-queue waiting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta-band">
+  <div class="container">
+    <div class="eyebrow" style="color:#ff9c95;">Let's Talk</div>
+    <h2>See what's actually possible for your website.</h2>
+    <p>Book a real conversation — not a sales pitch, not a call center. Just me, and a decade of marketing experience pointed at your business.</p>
+    <a class="btn btn-primary" href="mailto:hello@clingdigital.ca">Book a Real Conversation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">CLING DIGITAL</div>
+        <p class="footer-note">AI-powered marketing for Greater Vancouver businesses. One accountable local expert, a decade of experience, agency-grade delivery.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ base_url }}/services">All Services</a>
+        <a href="#included">What's Included</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC
+    </div>
+  </div>
+</footer>
+
+
+
+
+{% endblock %}

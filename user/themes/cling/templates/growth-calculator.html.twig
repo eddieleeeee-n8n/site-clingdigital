@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Growth Calculator — Pick Your Industry | Cling Digital</title>
+<meta name="description" content="See what a better close rate is worth to your business — free, personalized growth calculators for 10 Greater Vancouver industries.">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url('theme://images/favicons/favicon-32x32.png') }}">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1231; --navy-soft: #1c2050; --red: #EF4136; --red-deep: #c72e24;
+  --ink: #1a1a2e; --ink-soft: #5a5f77; --line: #e7e8f0; --paper: #ffffff; --frost: #f7f7fb;
+  --teal: #1FB6C9; --teal-tint: #E4F7F9; --gold: #E8A33D;
+  --shadow-md: 0 8px 24px rgba(15,18,49,0.10), 0 2px 6px rgba(15,18,49,0.06);
+  --shadow-lg: 0 24px 60px rgba(15,18,49,0.18), 0 6px 16px rgba(15,18,49,0.08);
+  --dur-fast: 150ms; --dur-reveal: 500ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Open Sans', system-ui, sans-serif; color: var(--ink); background: var(--frost); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-weight: 800; color: var(--navy); line-height: 1.2; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+
+.topbar { background: rgb(238,64,55); padding: 34px 0 34px; text-align: center; }
+.topbar .logo-img { height: 72px; margin: 0 auto; border-radius: 8px; }
+@media (max-width: 560px) { .topbar { padding: 24px 0 24px; } .topbar .logo-img { height: 40px; } }
+
+.hub-hero { text-align: center; padding: 56px 0 20px; max-width: 680px; margin: 0 auto; }
+.hub-hero h1 { font-size: clamp(1.7rem, 3.8vw, 2.4rem); margin-top: 12px; }
+.hub-hero p { color: var(--ink-soft); margin-top: 16px; font-size: 1.02rem; }
+
+.niche-grid { margin: 40px 0 60px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 700px) { .niche-grid { grid-template-columns: 1fr; } }
+.niche-card {
+  display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(14px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.niche-card.in-view { opacity: 1; transform: translateY(0); }
+.niche-card:hover { box-shadow: var(--shadow-lg); border-color: var(--red); }
+.niche-card .thumb { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
+.niche-card .body h3 { font-size: 1rem; }
+.niche-card .body p { font-size: 0.85rem; color: var(--ink-soft); margin-top: 4px; }
+.niche-card .arrow { margin-left: auto; color: var(--red); font-weight: 800; font-size: 1.2rem; flex: none; }
+
+.trust-line { text-align: center; margin-top: 8px; font-size: 0.78rem; color: var(--ink-soft); padding-bottom: 40px; }
+footer { text-align: center; padding: 30px 0 40px; font-size: 0.75rem; color: #9a9db3; }
+</style>
+{# Meta Pixel + CAPI bridge — injected by build-theme.mjs. #}
+{% include 'partials/tracking-snippet.html.twig' %}
+</head>
+<body>
+
+<div class="topbar">
+  <a href="{{ base_url }}/"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-03-cropped.jpg') }}" alt="Cling Digital"></a>
+</div>
+
+<div class="container">
+  <div class="hub-hero">
+    <div class="eyebrow">Free Growth Calculator</div>
+    <h1>Pick Your Industry. See Your Real Number.</h1>
+    <p>Every industry has different project values, lead volumes, and close rates &mdash; so every calculator uses real, researched numbers for that specific business. Pick yours below.</p>
+  </div>
+
+  <div class="niche-grid" id="nicheGrid">
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-kitchen-reno-business"><img class="thumb" src="{{ url('theme://images/calculators/kitchen-reno-hero.jpg') }}" alt=""><div class="body"><h3>Kitchen Renovation</h3><p>$28,000&ndash;$55,000 avg. project</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-roofing-business"><img class="thumb" src="{{ url('theme://images/calculators/roofing-hero.jpg') }}" alt=""><div class="body"><h3>Roofing</h3><p>$11,325&ndash;$23,563 avg. project</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-heat-pump-hvac-business"><img class="thumb" src="{{ url('theme://images/calculators/hvac-hero.jpg') }}" alt=""><div class="body"><h3>Heat Pump &amp; HVAC</h3><p>$8,000&ndash;$20,000 avg. install</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-solar-installers"><img class="thumb" src="{{ url('theme://images/calculators/solar-hero.jpg') }}" alt=""><div class="body"><h3>Solar Installation</h3><p>$18,000&ndash;$32,000 avg. system</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-dental-practices"><img class="thumb" src="{{ url('theme://images/calculators/dental-hero.jpg') }}" alt=""><div class="body"><h3>Dental Practices</h3><p>$3,000&ndash;$8,500 avg. treatment</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-med-spas"><img class="thumb" src="{{ url('theme://images/calculators/medspa-hero.jpg') }}" alt=""><div class="body"><h3>Med Spas &amp; Aesthetics</h3><p>$2,000&ndash;$5,000 patient LTV</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-personal-injury-law-firms"><img class="thumb" src="{{ url('theme://images/calculators/law-hero.jpg') }}" alt=""><div class="body"><h3>Personal Injury Law</h3><p>$20,000+ avg. case value</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-real-estate-agents"><img class="thumb" src="{{ url('theme://images/calculators/realestate-hero.jpg') }}" alt=""><div class="body"><h3>Real Estate Agents</h3><p>~$18,000 avg. commission</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-landscaping-business"><img class="thumb" src="{{ url('theme://images/calculators/landscaping-hero.jpg') }}" alt=""><div class="body"><h3>Landscaping &amp; Hardscaping</h3><p>$5,500&ndash;$28,000 avg. project</p></div><span class="arrow">&rarr;</span></a>
+    <a class="niche-card" href="{{ base_url }}/growth-calculator-for-physio-chiro-clinics"><img class="thumb" src="{{ url('theme://images/calculators/physio-hero.jpg') }}" alt=""><div class="body"><h3>Physio &amp; Chiro Clinics</h3><p>Solo to multi-doc practices</p></div><span class="arrow">&rarr;</span></a>
+  </div>
+
+  <p class="trust-line">BC-Incorporated Since 2021 &middot; Based in Greater Vancouver &middot; One Named Point of Contact</p>
+</div>
+
+<footer>&copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC</footer>
+
+<script>
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  document.querySelectorAll('.niche-card').forEach(function (el) {
+    el.addEventListener('click', function () {
+      window.dataLayer.push({ event: 'calc_hub_niche_selected', niche_href: el.getAttribute('href') });
+    });
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.niche-card').forEach(function (el) { el.classList.add('in-view'); });
+  } else if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.niche-card').forEach(function (el) { obs.observe(el); });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+{% extends 'partials/base.html.twig' %}
+{% block title %}Cling Digital — AI-Powered Marketing for Greater Vancouver (Navy Dark Mode){% endblock %}
+{% block description %}One accountable local expert, a decade of marketing experience, and AI-driven speed — agency-grade marketing for Greater Vancouver businesses, without agency overhead or distance.{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url('theme://css/style-navy-dark.css') }}">
+<link rel="stylesheet" href="{{ url('theme://css/lead-quiz.css') }}">{% endblock %}
+{% block body %}
+
+
+<nav class="nav">
+  <div class="container nav-row">
+    <div class="brandmark"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-04-cropped.jpg') }}" alt="Cling Digital"></div>
+    <div class="nav-links">
+      <a href="#pain">Sound Familiar?</a>
+      <a href="#how">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a class="nav-cta" href="#lead-quiz">Book a Real Conversation</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <div class="eyebrow">Greater Vancouver's AI-Powered Marketing Technician</div>
+      <h1>One Accountable Person. Not a Revolving Door of Account Managers.</h1>
+      <h2 class="hero-subhead">Real strategy from a decade in the marketing trenches — powered by AI, not replaced by it.</h2>
+      <p class="lead">You've probably already tried an agency. Maybe it went fine for a month, then the replies got slower and the reports got vaguer. Cling Digital is one accountable, BC-incorporated local expert using AI to deliver agency-grade marketing — without the agency overhead or the agency distance.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lead-quiz">Get Your Free Growth Audit</a>
+        <a class="btn btn-ghost" href="#how">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trust-strip">
+  <div class="container trust-strip-inner">
+    <span>BC-Incorporated Since 2021</span>
+    <span class="sep">&middot;</span>
+    <span>Based in Greater Vancouver</span>
+    <span class="sep">&middot;</span>
+    <span>A Decade of Hands-On Marketing Experience</span>
+    <span class="sep">&middot;</span>
+    <span>One Named Point of Contact — Always</span>
+  </div>
+</div>
+
+<section id="pain">
+  <div class="container">
+    <div class="eyebrow">Sound Familiar?</div>
+    <h2 style="margin-top:10px; max-width:700px;">73% of small business owners don't trust their own marketing — and most agencies aren't earning that trust back.</h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="stat">48%</div>
+        <p class="label">of businesses switch marketing agencies due to results they can't tie to real revenue.</p>
+        <p class="src">Source: Agency Out, 2026 industry survey</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="stat">67%</div>
+        <p class="label">of small businesses are dissatisfied with their SEO provider — mainly over slow communication.</p>
+        <p class="src">Source: HubSpot survey, Oct 2024</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="stat">56%</div>
+        <p class="label">of owners have one hour a day or less to spend on marketing themselves.</p>
+        <p class="src">Source: Constant Contact small business research</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="position-band">
+  <div class="container">
+    <div class="eyebrow">A Real Third Option</div>
+    <h2>Not an agency. Not a freelancer marketplace gamble. Something the data says is actually missing.</h2>
+    <div class="position-grid">
+      <div class="position-card reveal">
+        <div class="tag">Instead of an agency</div>
+        <h4>One Name, Not a Rotating Team</h4>
+        <p>No account-manager churn, no submitting a ticket and waiting. You always know exactly who is doing the work — because it's the same accountable person every time.</p>
+      </div>
+      <div class="position-card reveal">
+        <div class="tag">Instead of managing it yourself</div>
+        <h4>A Decade of Judgment, Not a Template</h4>
+        <p>Real strategy shaped by ten years in the marketing trenches — not a generic playbook, and not someone learning the ropes on your budget.</p>
+      </div>
+      <div class="position-card reveal">
+        <div class="tag">How it's actually possible</div>
+        <h4>AI Does the Heavy Lifting</h4>
+        <p>AI handles the repetitive first-pass work — research, drafts, reporting, image generation — so real human judgment goes into strategy and decisions, not retyping.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a class="btn btn-primary" href="#lead-quiz">See What This Is Worth to Your Business</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">What's Included</div>
+    <h2 style="margin-top:10px;">Everything a Greater Vancouver business actually needs to grow.</h2>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-15.png') }}" alt=""></div><h4>Brand &amp; Design Systems</h4><p>A real, cohesive visual identity — logo usage, color, type, and a growing library of on-brand imagery, built to be reused across every channel.</p></div>
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-20.png') }}" alt=""></div><h4>Fast, Search-Ready Websites</h4><p>Lightweight, fast-loading sites built to be found — by Google, and by AI answer engines like ChatGPT and Gemini.</p></div>
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-13.png') }}" alt=""></div><h4>Ad Creative at Scale</h4><p>Image and video ad creative for Meta and Google, produced at a speed and volume a traditional agency simply can't match at this price.</p></div>
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-17.png') }}" alt=""></div><h4>Copywriting That Converts</h4><p>Direct-response copy grounded in real research on what actually moves your specific customers to act — not generic marketing-speak.</p></div>
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-12.png') }}" alt=""></div><h4>Email &amp; Newsletter Marketing</h4><p>Email marketing, newsletters, and business mail that's affordable, automated, and actually lands in the inbox — not the spam folder.</p></div>
+      <div class="service-card reveal"><div class="illus-chip"><img class="illus" src="{{ url('theme://images/illustrations/Cling Digital_ILLUSTRATION-18.png') }}" alt=""></div><h4>Real Reporting, Real Numbers</h4><p>Reporting tied to leads and revenue — not vanity metrics like impressions with no connection to what your business actually needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--frost);">
+  <div class="container ai-band">
+    <div>
+      <div class="eyebrow">Why This Works Now</div>
+      <h2 style="margin-top:10px;">AI isn't the pitch. It's the honest reason one person can deliver what used to take a team.</h2>
+      <p style="margin-top:16px; color:var(--ink-soft);">Small businesses using AI tools report significantly better outcomes than those that don't — and the trend line for 2026 makes this the norm, not the exception, for growing businesses.</p>
+    </div>
+    <div class="ai-stats">
+      <div class="ai-stat reveal"><div class="num">89%</div><div class="lbl">of small businesses now use AI in some form (2026)</div></div>
+      <div class="ai-stat reveal"><div class="num">3.7x</div><div class="lbl">average ROI reported on AI tool investment</div></div>
+      <div class="ai-stat reveal"><div class="num">2.3x</div><div class="lbl">more likely to report revenue growth vs. non-adopters</div></div>
+      <div class="ai-stat reveal"><div class="num">77%</div><div class="lbl">of adopters rank marketing as their top AI use case</div></div>
+    </div>
+  </div>
+  <div class="container"><p style="margin-top:28px; font-size:0.75rem; color:#9a9db3;">Sources: US Chamber of Commerce 2026 report; theStacc 2026 SMB AI adoption roundup — see research/greater-vancouver-market-research.md for full citations.</p></div>
+</section>
+
+<section id="pricing" class="pricing-band">
+  <div class="container" style="text-align:center;">
+    <div class="eyebrow">Built for the Real Middle</div>
+    <h2 style="margin-top:10px;">Not a bargain-bin gamble. Not an enterprise retainer.</h2>
+    <div class="pricing-card reveal">
+      <div class="eyebrow">Typical Engagement</div>
+      <div class="range">$1,500&ndash;$4,000<span>/month</span></div>
+      <p style="margin-top:10px; color:var(--ink-soft); font-size:0.9rem;">Matched to what Greater Vancouver businesses in growth mode actually spend — roughly 10-12% of revenue for a business pushing for growth, 5-7% to maintain.</p>
+      <ul>
+        <li>One accountable point of contact, always</li>
+        <li>AI-accelerated delivery at agency-grade quality</li>
+        <li>Real reporting tied to leads and revenue</li>
+        <li>No long-term lock-in contracts</li>
+      </ul>
+      <div class="hero-actions" style="justify-content:center; margin-top:28px;">
+        <a class="btn btn-primary" href="#lead-quiz">Get Your Free Growth Audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Qualification quiz, immediately above the contact section so the CTA band is
+   the fallback for anyone who does not want to answer questions. #}
+{% include 'partials/lead-quiz.html.twig' %}
+
+<section id="contact" class="cta-band">
+  <div class="container">
+    <div class="eyebrow" style="color:#ff9c95;">Let's Talk</div>
+    <h2>See what's actually possible for your business.</h2>
+    <p>Book a real conversation — not a sales pitch, not a call center. Just me, and a decade of marketing experience pointed at your business.</p>
+    <a class="btn btn-primary btn-glow" href="#lead-quiz">Answer Four Questions</a>
+    <p style="margin-top:18px; font-size:.92rem;">
+      Would rather just email? <a href="mailto:hello@clingdigital.ca" style="color:#c7c9de; text-decoration:underline;">hello@clingdigital.ca</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">CLING DIGITAL</div>
+        <p class="footer-note">AI-powered marketing for Greater Vancouver businesses. One accountable local expert, a decade of experience, agency-grade delivery.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#pain">Sound Familiar?</a>
+        <a href="#how">How It Works</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#lead-quiz">Get Started</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC
+    </div>
+  </div>
+</footer>
+
+{# Quiz controller: step flow, VBOUT post, Meta lead event. #}
+<script src="{{ url('theme://assets/js/lead-quiz.js') }}?g=b2ccbbeb286e"></script>
+
+
+
+
+
+{% endblock %}

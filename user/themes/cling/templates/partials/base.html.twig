@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ page.title }} — Cling Digital{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ page.header.description|default('AI-powered marketing for Greater Vancouver businesses — one accountable local expert, a decade of experience, agency-grade delivery.') }}{% endblock %}">
+{# Honours a page's metadata.robots value. Without this the block was empty, so
+   setting `robots:` in frontmatter had no effect at all. #}
+{% block robots %}{% set robots = page.header.metadata.robots ?? null %}{% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}{% endblock %}
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url('theme://images/favicons/favicon-32x32.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ url('theme://images/favicons/favicon-16x16.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ url('theme://images/favicons/apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ url('theme://images/favicons/site.webmanifest') }}">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+{# Meta Pixel + CAPI bridge, in <head> so it loads before the page's own
+   inline scripts. See partials/tracking-snippet.html.twig. #}
+{% include 'partials/tracking-snippet.html.twig' %}
+{% block head_extra %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+<script src="{{ url('theme://js/reveal.js') }}"></script>
+{% block scripts_extra %}{% endblock %}
+</body>
+</html>

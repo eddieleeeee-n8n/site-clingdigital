@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Calculator for Landscaping &amp; Hardscaping Businesses | Cling Digital</title>
+<meta name="description" content="See exactly what a better close rate is worth for your landscaping business — a free, personalized growth calculator for Greater Vancouver landscaping companies.">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url('theme://images/favicons/favicon-32x32.png') }}">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1231; --navy-soft: #1c2050; --red: #EF4136; --red-deep: #c72e24;
+  --ink: #1a1a2e; --ink-soft: #5a5f77; --line: #e7e8f0; --paper: #ffffff; --frost: #f7f7fb;
+  --teal: #1FB6C9; --teal-deep: #0E8A99; --teal-tint: #E4F7F9;
+  --gold: #E8A33D; --success: #2E9E6B;
+  --shadow-md: 0 8px 24px rgba(15,18,49,0.10), 0 2px 6px rgba(15,18,49,0.06);
+  --shadow-lg: 0 24px 60px rgba(15,18,49,0.18), 0 6px 16px rgba(15,18,49,0.08);
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-reveal: 500ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Open Sans', system-ui, sans-serif; color: var(--ink); background: var(--frost); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-weight: 800; color: var(--navy); line-height: 1.2; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+
+.topbar { padding: 34px 0 26px; text-align: center; }
+.topbar .logo-img { height: 72px; margin: 0 auto; border-radius: 8px; }
+@media (max-width: 560px) { .topbar { padding: 24px 0 18px; } .topbar .logo-img { height: 40px; } }
+
+/* Extra breathing room between the topbar and the start of the fold content */
+.fold-spacer { height: 44px; }
+@media (max-width: 560px) { .fold-spacer { height: 26px; } }
+
+/* Photo hero + overlaid headline */
+.photo-hero {
+  position: relative; min-height: 62vh; display: flex; align-items: flex-end; overflow: hidden;
+  background: var(--navy) url({{ url('theme://images/calculators/landscaping-hero.jpg') }}) center center / cover no-repeat;
+  border-radius: 26px; max-width: 1040px; margin: 0 auto;
+}
+.photo-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(15,18,49,0.88) 0%, rgba(15,18,49,0.45) 48%, rgba(15,18,49,0.05) 75%);
+}
+.photo-hero .inner { position: relative; z-index: 1; padding: 44px 40px 40px; max-width: 640px; }
+.photo-hero .eyebrow { color: #ffb3ae; }
+.photo-hero h1 { color: #fff; font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin-top: 10px; }
+@media (max-width: 700px) { .photo-hero { border-radius: 18px; min-height: 52vh; } .photo-hero .inner { padding: 30px 24px 28px; } }
+
+.scroll-cue { text-align: center; margin-top: 18px; }
+.scroll-cue .chev { display: inline-block; width: 10px; height: 10px; border-right: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(45deg); animation: bounce 1.6s ease-in-out infinite; }
+.scroll-cue .txt { display: block; margin-top: 8px; font-size: 0.75rem; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+@keyframes bounce { 0%, 100% { transform: rotate(45deg) translate(0,0); } 50% { transform: rotate(45deg) translate(4px,4px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue .chev { animation: none; } }
+
+/* Copy bridge — the extended-fold section a visitor scrolls through before
+   reaching the calculator, used as a real CRO/tracking checkpoint (see
+   ../SCROLL-TRACKING-AND-RETARGETING.md) */
+.copy-bridge { padding: 48px 0 8px; max-width: 620px; margin: 0 auto; text-align: center; }
+.copy-bridge .eyebrow { display: block; margin-bottom: 10px; }
+.copy-bridge h2 { font-size: clamp(1.3rem, 2.8vw, 1.7rem); }
+.copy-bridge p { color: var(--ink-soft); margin-top: 16px; font-size: 1rem; text-align: left; }
+.copy-bridge .transition-line { margin-top: 22px; font-weight: 700; color: var(--navy); font-size: 0.98rem; }
+
+.hero { text-align: center; padding: 8px 0 32px; }
+.hero h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-top: 12px; }
+.hero p.lead { color: var(--ink-soft); margin-top: 14px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+.calc-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 40px;
+  box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(16px);
+  animation: cardIn var(--dur-reveal) var(--ease-out) forwards; animation-delay: 150ms;
+}
+@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+.field { margin-top: 22px; }
+.field:first-child { margin-top: 0; }
+.field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.field label .val { font-family: inherit; font-weight: 800; color: var(--red); font-size: 1rem; }
+.field input[type="range"] {
+  width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 4px;
+  background: var(--line); outline: none;
+}
+.field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red); cursor: pointer; border: 4px solid #fff; box-shadow: var(--shadow-md);
+}
+.field input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--red); cursor: pointer; border: 4px solid #fff; box-shadow: var(--shadow-md);
+}
+.field .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: #9a9db3; margin-top: 6px; }
+
+.current-box {
+  margin-top: 30px; background: var(--frost); border-radius: 16px; padding: 22px 24px; text-align: center;
+}
+.current-box .lbl { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+.current-box .amt { font-family: inherit; font-weight: 800; color: var(--navy); font-size: 1.9rem; margin-top: 4px; }
+
+.gate { margin-top: 28px; }
+.gate-card {
+  background: var(--navy); border-radius: 18px; padding: 28px; text-align: center; color: #fff;
+}
+.gate-card h3 { color: #fff; font-size: 1.15rem; }
+.gate-card p { color: #c3cee0; font-size: 0.88rem; margin-top: 8px; }
+.gate-form { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; max-width: 360px; margin-left: auto; margin-right: auto; }
+.gate-form input {
+  padding: 13px 16px; border-radius: 10px; border: none; font-family: inherit; font-size: 0.95rem; width: 100%;
+}
+.gate-form .btn { margin-top: 4px; }
+.gate-note { font-size: 0.72rem; opacity: 0.85; margin-top: 4px; }
+.btn[disabled] { opacity: 0.7; cursor: default; }
+.btn[disabled]:hover { transform: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; border: none; cursor: pointer; font-family: inherit; transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); white-space: nowrap; }
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-deep); transform: translateY(-2px); }
+.btn-glow {
+  box-shadow:
+    0 0 13px rgba(239,65,54,0.7),
+    0 0 36px rgba(239,65,54,0.5),
+    0 0 77px rgba(239,65,54,0.29),
+    0 0 142px rgba(239,65,54,0.13);
+}
+.btn-glow:hover {
+  box-shadow:
+    0 0 16px rgba(239,65,54,0.8),
+    0 0 42px rgba(239,65,54,0.55),
+    0 0 88px rgba(239,65,54,0.32),
+    0 0 160px rgba(239,65,54,0.15);
+}
+/* On the bold-red gate card the button and background are the same red,
+   so a red glow disappears — use a light halo there instead so it still
+   reads as a glow against a red backdrop. */
+.gate-card .btn-glow {
+  box-shadow:
+    0 0 14px rgba(255,255,255,0.65),
+    0 0 34px rgba(255,255,255,0.4),
+    0 0 70px rgba(255,255,255,0.22),
+    0 0 130px rgba(255,255,255,0.1);
+}
+.gate-card .btn-glow:hover {
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.75),
+    0 0 42px rgba(255,255,255,0.48),
+    0 0 84px rgba(255,255,255,0.26),
+    0 0 150px rgba(255,255,255,0.12);
+}
+@media (prefers-reduced-motion: reduce) { .btn-glow, .btn-glow:hover { transition: none; } }
+
+.result { display: none; margin-top: 28px; }
+.result.visible { display: block; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .result-grid { grid-template-columns: 1fr; } }
+.result-card { border-radius: 16px; padding: 20px; text-align: center; border: 1px solid var(--line); }
+.result-card.now { background: var(--frost); }
+.result-card.potential { background: var(--teal-tint); border-color: var(--teal); }
+.result-card .lbl { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.result-card .amt { font-weight: 800; color: var(--navy); font-size: 1.6rem; margin-top: 6px; }
+.opportunity-band {
+  margin-top: 16px; background: var(--red); color: #fff; border-radius: 16px; padding: 22px; text-align: center;
+}
+.opportunity-band .lbl { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+.opportunity-band .amt { font-size: 2.1rem; font-weight: 800; margin-top: 6px; }
+.opportunity-band .sub { font-size: 0.82rem; margin-top: 6px; opacity: 0.9; }
+.result .cta-row { text-align: center; margin-top: 22px; }
+.disclaimer { font-size: 0.72rem; color: #9a9db3; text-align: center; margin-top: 16px; line-height: 1.6; }
+
+.trust-line { text-align: center; margin-top: 28px; font-size: 0.78rem; color: var(--ink-soft); }
+footer { text-align: center; padding: 40px 0; font-size: 0.75rem; color: #9a9db3; }
+
+/* ===== Theme override: Bold Red (LOGO-03) ===== */
+body { background: #fff5f4; }
+.topbar { background: rgb(238,64,55); padding-bottom: 34px; }
+.gate-card { background: var(--red); }
+.opportunity-band { background: var(--navy); }
+.result-card.potential { background: #fff; border-color: var(--red); }
+
+</style>
+{# Meta Pixel + CAPI bridge — injected by build-theme.mjs. #}
+{% include 'partials/tracking-snippet.html.twig' %}
+</head>
+<body>
+
+<div class="topbar">
+  <a href="{{ base_url }}/"><img class="logo-img" src="{{ url('theme://images/logos/Cling Digital_LOGO-03-cropped.jpg') }}" alt="Cling Digital"></a>
+</div>
+
+<div class="fold-spacer"></div>
+
+<div class="container">
+  <div class="photo-hero">
+    <div class="inner">
+      <div class="eyebrow">Free Growth Calculator &middot; Landscaping &amp; Hardscaping Businesses</div>
+      <h1>What's a Better Close Rate Actually Worth to Your Landscaping Business?</h1>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="chev"></span><span class="txt">See Your Number</span></div>
+
+  <div class="copy-bridge">
+    <span class="eyebrow">For Landscaping &amp; Hardscaping Companies in Greater Vancouver</span>
+    <h2>You Already Build the Yards Neighbors Stop and Ask About. That Was Never the Hard Part.</h2>
+    <p>The hard part is turning a spring estimate request into a signed contract before the homeowner collects two more quotes and picks whoever calls back first.</p>
+    <p>Most landscaping and hardscaping companies in Greater Vancouver don't have an estimate-request problem &mdash; especially with local project costs running 15&ndash;25% above the national average. They have a close-rate problem. We did the math below, using real numbers for this market.</p>
+    <p style="font-size:0.82rem; color:#9a9db3; margin-top:14px;">Canadian landscaping projects average ~$11,000 nationally &mdash; Greater Vancouver runs 15&ndash;25% above that.</p>
+    <p class="transition-line">Scroll down and put in your own numbers.</p>
+  </div>
+
+  <div class="calc-card" id="calcCard">
+    <div class="field">
+      <label>Average project value <span class="val" id="valProject">$11,000</span></label>
+      <input type="range" id="project" min="3000" max="30000" step="1000" value="11000">
+      <div class="range-labels"><span>$3,000</span><span>$30,000</span></div>
+    </div>
+    <div class="field">
+      <label>Leads / inquiries per month <span class="val" id="valLeads">15</span></label>
+      <input type="range" id="leads" min="2" max="40" step="1" value="15">
+      <div class="range-labels"><span>2</span><span>40</span></div>
+    </div>
+    <div class="field">
+      <label>Current close rate <span class="val" id="valClose">30%</span></label>
+      <input type="range" id="close" min="5" max="60" step="1" value="30">
+      <div class="range-labels"><span>5%</span><span>60%</span></div>
+    </div>
+
+    <div class="current-box">
+      <div class="lbl">Your current estimated monthly revenue</div>
+      <div class="amt" id="currentRevenue">$49,500</div>
+    </div>
+
+    <div class="gate" id="gateBlock">
+      <div class="gate-card">
+        <h3>See what a 10-point close-rate improvement is worth</h3>
+        <p>Enter your email for the full growth breakdown — no spam, just your numbers.</p>
+        <div class="gate-form">
+          <input type="text" id="gateName" placeholder="Your name" autocomplete="name">
+          <input type="email" id="gateEmail" placeholder="you@yourcompany.com" autocomplete="email">
+          <input type="tel" id="gatePhone" placeholder="Phone (so we can actually reach you)" autocomplete="tel">
+          <button class="btn btn-primary btn-glow" id="unlockBtn">Unlock My Growth Number</button>
+          <p class="gate-note">No spam. Just your number, and a real person if you want to talk it through.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="resultBlock">
+      <div class="result-grid">
+        <div class="result-card now">
+          <div class="lbl">Current Monthly Revenue</div>
+          <div class="amt" id="resNow">$49,500</div>
+        </div>
+        <div class="result-card potential">
+          <div class="lbl">Potential Monthly Revenue</div>
+          <div class="amt" id="resPotential">$66,000</div>
+        </div>
+      </div>
+      <div class="opportunity-band">
+        <div class="lbl">Monthly Growth Opportunity</div>
+        <div class="amt" id="resOpportunity">$16,500</div>
+        <div class="sub">at a 10-point improved close rate — <span id="resCloseNew">40%</span> instead of <span id="resCloseOld">30%</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-glow" id="bookCallBtn" href="{{ base_url }}/#contact">Book a Real Conversation</a>
+      </div>
+      <p class="disclaimer">This is an illustrative estimate based on your own numbers and a conservative, commonly-cited close-rate improvement — not a guarantee of results. Your actual outcome depends on your market, your offer, and your follow-up process.</p>
+    </div>
+  </div>
+
+  <p class="trust-line">BC-Incorporated Since 2021 &middot; Based in Greater Vancouver &middot; One Named Point of Contact</p>
+</div>
+
+<footer>&copy; Cling Digital Inc. &middot; BC Registry ID BC1325434 &middot; Surrey, BC</footer>
+
+<script>
+(function () {
+  var project = document.getElementById('project');
+  var leads = document.getElementById('leads');
+  var close = document.getElementById('close');
+  var valProject = document.getElementById('valProject');
+  var valLeads = document.getElementById('valLeads');
+  var valClose = document.getElementById('valClose');
+  var currentRevenue = document.getElementById('currentRevenue');
+  var resNow = document.getElementById('resNow');
+  var resPotential = document.getElementById('resPotential');
+  var resOpportunity = document.getElementById('resOpportunity');
+  var resCloseOld = document.getElementById('resCloseOld');
+  var resCloseNew = document.getElementById('resCloseNew');
+  var resultBlock = document.getElementById('resultBlock');
+  var gateBlock = document.getElementById('gateBlock');
+  var unlockBtn = document.getElementById('unlockBtn');
+  var gateEmail = document.getElementById('gateEmail');
+  var gateName = document.getElementById('gateName');
+  var gatePhone = document.getElementById('gatePhone');
+
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+
+  function calc() {
+    var p = parseInt(project.value, 10);
+    var l = parseInt(leads.value, 10);
+    var c = parseInt(close.value, 10);
+    valProject.textContent = fmt(p);
+    valLeads.textContent = l;
+    valClose.textContent = c + '%';
+
+    var now = p * l * (c / 100);
+    currentRevenue.textContent = fmt(now);
+
+    var newClose = Math.min(c + 10, 95);
+    var potential = p * l * (newClose / 100);
+    var opportunity = potential - now;
+
+    resNow.textContent = fmt(now);
+    resPotential.textContent = fmt(potential);
+    resOpportunity.textContent = fmt(opportunity);
+    resCloseOld.textContent = c + '%';
+    resCloseNew.textContent = newClose + '%';
+  }
+
+  [project, leads, close].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+
+  unlockBtn.addEventListener('click', function () {
+    var hasError = false;
+    [gateName, gateEmail, gatePhone].forEach(function (el) { el.style.outline = ''; });
+    if (!gateName.value.trim()) { gateName.style.outline = '2px solid #ffd9d6'; hasError = true; }
+    if (!gateEmail.value || gateEmail.value.indexOf('@') === -1) { gateEmail.style.outline = '2px solid #ffd9d6'; hasError = true; }
+    if (!gatePhone.value.trim()) { gatePhone.style.outline = '2px solid #ffd9d6'; hasError = true; }
+    if (hasError) return;
+
+    // Better post-submit sequencing: acknowledge the click immediately
+    // (disable + relabel the button) instead of an instant, jarring swap
+    // straight to the result — gives the real VBOUT submission a moment
+    // to actually fire, and reads as the page doing something rather than
+    // just snapping to a new state.
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = 'Calculating your number…';
+
+    var nameParts = gateName.value.trim().split(/\s+/);
+    var firstName = nameParts[0] || '';
+    var lastName = nameParts.slice(1).join(' ');
+
+    // Real VBOUT lead capture — one single submission with Name, Email
+    // and Phone together, via a hidden iframe so no page navigation
+    // happens. VBOUT's embed endpoint (and its authenticated API) can
+    // only CREATE a contact, not update one that already exists by
+    // email — confirmed directly against the live account — so a
+    // two-step "email now, details later" flow silently loses the
+    // second submission. Collecting everything in one shot here avoids
+    // that entirely. Revisit a real two-step flow once a genuine
+    // update/upsert path into VBOUT exists (see project notes).
+    (function submitToVbout(firstName, lastName, email, phone) {
+      var vbtForm = document.createElement('form');
+      vbtForm.action = 'https://www.vbt.io/embedcode/submit/196681/?_format=page';
+      vbtForm.method = 'POST';
+      vbtForm.target = 'vbtSubmitFrame';
+      vbtForm.enctype = 'multipart/form-data';
+      var fields = { '419909': firstName, '419910': lastName, '419911': email, '419912': phone };
+      Object.keys(fields).forEach(function (fieldId) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'vbout_EmbedForm[field][' + fieldId + ']';
+        input.value = fields[fieldId];
+        vbtForm.appendChild(input);
+      });
+      document.body.appendChild(vbtForm);
+      vbtForm.submit();
+      setTimeout(function () { vbtForm.remove(); }, 3000);
+    })(firstName, lastName, gateEmail.value, gatePhone.value);
+    // Cling Digital lead tracking — browser Pixel + server-side CAPI,
+    // deduplicated by a shared event_id. No-op unless a Dataset ID is
+    // configured in user/config/themes/cling.yaml.
+    if (typeof window.clingTrackLead === "function") {
+      window.clingTrackLead({
+        leadType: "calc_gate_landscaping",
+        value: Math.round(opportunity),
+        firstName: firstName,
+        lastName: lastName,
+        email: gateEmail.value,
+        phone: gatePhone.value
+      });
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'calc_lead_captured', page_type: 'growth_calculator' });
+
+    // Short, deliberate delay before reveal — long enough to read as real
+    // work happening, short enough not to feel slow (well under the 700ms
+    // ceiling noted in MOTION-GUIDELINES.md for scroll/transition timing).
+    setTimeout(function () {
+      gateBlock.style.display = 'none';
+      resultBlock.classList.add('visible');
+      resultBlock.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }, 550);
+  });
+})();
+
+/* ===== Scroll-depth + engagement tracking =====
+   dataLayer.push calls only — GTM does the actual dispatch to GA4 once the
+   container is wired up. See ../SCROLL-TRACKING-AND-RETARGETING.md for the
+   full architecture and why each event exists. Safe no-op if no GTM
+   container is present on the page yet (dataLayer just accumulates). */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var firedThresholds = {};
+  var thresholds = [25, 50, 75, 90];
+
+  function pushScroll(pct) {
+    if (firedThresholds[pct]) return;
+    firedThresholds[pct] = true;
+    window.dataLayer.push({
+      event: 'calc_scroll_depth',
+      scroll_percent: pct,
+      page_type: 'growth_calculator',
+      niche: 'landscaping'
+    });
+  }
+
+  function checkScroll() {
+    var doc = document.documentElement;
+    var scrollTop = window.scrollY || doc.scrollTop;
+    var scrollHeight = doc.scrollHeight - doc.clientHeight;
+    if (scrollHeight <= 0) return;
+    var pct = Math.round((scrollTop / scrollHeight) * 100);
+    thresholds.forEach(function (t) { if (pct >= t) pushScroll(t); });
+  }
+
+  window.addEventListener('scroll', throttle(checkScroll, 300), { passive: true });
+
+  function throttle(fn, wait) {
+    var last = 0;
+    return function () {
+      var now = Date.now();
+      if (now - last >= wait) { last = now; fn(); }
+    };
+  }
+
+  // Reached the calculator section itself but never unlocked a result —
+  // the specific "physical interruption" signal: they scrolled all the way
+  // to the tool and stopped short of engaging with it.
+  var calcCard = document.getElementById('calcCard');
+  var resultBlockEl = document.getElementById('resultBlock');
+  if (calcCard && 'IntersectionObserver' in window) {
+    var calcSeen = false;
+    var calcObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !calcSeen) {
+          calcSeen = true;
+          window.dataLayer.push({
+            event: 'calc_section_reached',
+            page_type: 'growth_calculator',
+            niche: 'landscaping'
+          });
+          calcObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    calcObserver.observe(calcCard);
+
+    // Fired on page unload if they reached the calculator but never saw a
+    // result — this is the audience Google/Meta retargeting should target,
+    // per ../SCROLL-TRACKING-AND-RETARGETING.md.
+    window.addEventListener('beforeunload', function () {
+      if (calcSeen && !resultBlockEl.classList.contains('visible')) {
+        window.dataLayer.push({
+          event: 'calc_abandoned_no_result',
+          page_type: 'growth_calculator',
+          niche: 'landscaping'
+        });
+      }
+    });
+  }
+})();
+</script>
+
+<iframe name="vbtSubmitFrame" style="display:none;" title="form submission"></iframe>
+</body>
+</html>

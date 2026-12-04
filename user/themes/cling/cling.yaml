@@ -1,0 +1,30 @@
+# Cling Digital — theme configuration
+#
+# The `tracking` block below is read by templates/partials/base.html.twig and by
+# the standalone calculator templates (they do NOT extend base, so each carries
+# its own copy of the snippet).
+#
+# LEAVE `dataset_id` EMPTY AND NOTHING FIRES. The base Pixel, the browser Lead
+# event and the server-side call are all skipped, and the calculator pages
+# behave exactly as they do today. Fill it in to switch measurement on.
+
+features:
+  blog:
+    route: false
+
+tracking:
+  # Meta Dataset ID (formerly "Pixel ID") from Events Manager -> Data Sources.
+  # This is the SAME number as META_DATASET_ID in the backend .env.
+  dataset_id: ''
+
+  # Server-side Conversions API receiver. Only called when this and
+  # `ingest_secret` are both set. See the Server Side Tracking project.
+  endpoint: 'https://track.clingdigital.ca/events/lead'
+
+  # Must match INGEST_SHARED_SECRET in the backend .env. Visible in page source
+  # by design — it only stops randoms POSTing junk, it is not a real secret.
+  # Rotate in both places if it is ever abused.
+  ingest_secret: ''
+
+  # Adds the <noscript> 1x1 PageView fallback for visitors without JS.
+  enable_noscript: true

@@ -1,0 +1,25 @@
+---
+# cPanel Git Version Control deploy tasks.
+#
+# The clone lives OUTSIDE the docroot (~/repos/...) so .git is never web-reachable;
+# these tasks copy the working tree into the docroot the addon domain points at.
+#
+# __CPANEL_USER__ is replaced with the real account name before the first deploy.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/__CPANEL_USER__/sites/cling
+    - /bin/mkdir -p $DEPLOYPATH
+    # rsync, not cp: it carries dotfiles (.htaccess is what makes Grav's URLs work)
+    # and it leaves runtime state alone.
+    - /usr/bin/rsync -a --delete
+        --exclude='.git'
+        --exclude='cache/'
+        --exclude='logs/'
+        --exclude='tmp/'
+        --exclude='backup/'
+        --exclude='user/data/'
+        --exclude='user/accounts/'
+        ./ $DEPLOYPATH/
+    # Grav needs these to exist and be writable, and they are deliberately not in git.
+    - /bin/mkdir -p $DEPLOYPATH/cache $DEPLOYPATH/logs $DEPLOYPATH/tmp
+    - /bin/chmod -R u+rwX,g+rwX $DEPLOYPATH
